@@ -81,6 +81,12 @@ class Reportes extends Page implements HasTable
                     ->label('Periodo Académico')
                     ->toggleable(),
 
+                TextColumn::make('promedio_final_cer')
+                    ->label('Promedio')
+                    ->alignCenter()
+                    ->sortable()
+                    ->toggleable(),
+
                 TextColumn::make('estado_academico_cer')
                     ->label('Condición')
                     ->badge()

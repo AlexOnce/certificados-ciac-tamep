@@ -140,6 +140,7 @@ class ExcelConQrService
             'CURSO / ESPECIALIDAD',
             'CÓDIGO CURSO',
             'PERIODO Y GESTIÓN',
+            'PROMEDIO FINAL',
             'CONDICIÓN',
             'CÓDIGO QR ÚNICO',
             'CÓDIGO QR (IMAGEN FÍSICA)',
@@ -156,17 +157,18 @@ class ExcelConQrService
   <col min="7" max="7" width="26" customWidth="1"/>
   <col min="8" max="8" width="16" customWidth="1"/>
   <col min="9" max="9" width="24" customWidth="1"/>
-  <col min="10" max="10" width="14" customWidth="1"/>
-  <col min="11" max="11" width="18" customWidth="1"/>
-  <col min="12" max="12" width="16" customWidth="1"/>
-  <col min="13" max="13" width="45" customWidth="1"/>
+  <col min="10" max="10" width="15" customWidth="1"/>
+  <col min="11" max="11" width="14" customWidth="1"/>
+  <col min="12" max="12" width="18" customWidth="1"/>
+  <col min="13" max="13" width="16" customWidth="1"/>
+  <col min="14" max="14" width="45" customWidth="1"/>
 </cols>';
 
         $sheetData = '<sheetData>';
 
         // Fila 1: Cabecera
         $sheetData .= '<row r="1" ht="28" customHeight="1">';
-        $colLetters = ['A','B','C','D','E','F','G','H','I','J','K','L','M'];
+        $colLetters = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N'];
         foreach ($headers as $idx => $h) {
             $ref = $colLetters[$idx] . '1';
             $val = htmlspecialchars($h, ENT_XML1, 'UTF-8');
@@ -197,17 +199,18 @@ class ExcelConQrService
                 $cert->curso_cer ?? '',
                 $cert->codigo_curso_cer ?? '',
                 $cert->periodo_gestion_cer ?? '',
+                $cert->promedio_final_cer ?? '',
                 $cert->estado_academico_cer ?? 'APROBADO',
                 $cert->codigo_cer ?? '',
-                '', // Columna L (Índice 11) reservada para la imagen del QR incrustada
+                '', // Columna M (Índice 12) reservada para la imagen del QR incrustada
                 $qrInfo['url_verificar'] ?? '',
             ];
 
             foreach ($values as $idx => $v) {
                 $ref = $colLetters[$idx] . $rowNum;
                 $style = '0';
-                if ($idx === 0 || $idx === 5 || $idx === 7 || $idx === 9) $style = '2'; // normal centrado
-                elseif ($idx === 1 || $idx === 10) $style = '3'; // negrita centrado
+                if ($idx === 0 || $idx === 5 || $idx === 7 || $idx === 10) $style = '2'; // normal centrado
+                elseif ($idx === 1 || $idx === 9 || $idx === 11) $style = '3'; // negrita centrado
                 elseif ($idx === 2 || $idx === 3 || $idx === 4) $style = '4'; // negrita izquierda
 
                 // Mitigación de Inyección de Fórmulas en Excel (=, +, -, @)
@@ -221,7 +224,7 @@ class ExcelConQrService
             }
             $sheetData .= '</row>';
 
-            // Incrustación de la imagen del código QR en la columna L (Índice 11)
+            // Incrustación de la imagen del código QR en la columna M (Índice 12)
             if (!empty($qrInfo['ruta_completa']) && file_exists($qrInfo['ruta_completa'])) {
                 $mediaFile = "qr_img_{$imgIdx}.png";
                 $zip->addFile($qrInfo['ruta_completa'], "xl/media/{$mediaFile}");
@@ -234,13 +237,13 @@ class ExcelConQrService
                 $drawingXml .= '
   <xdr:twoCellAnchor editAs="oneCell">
     <xdr:from>
-      <xdr:col>11</xdr:col>
+      <xdr:col>12</xdr:col>
       <xdr:colOff>80000</xdr:colOff>
       <xdr:row>' . $rowFrom . '</xdr:row>
       <xdr:rowOff>40000</xdr:rowOff>
     </xdr:from>
     <xdr:to>
-      <xdr:col>12</xdr:col>
+      <xdr:col>13</xdr:col>
       <xdr:colOff>-80000</xdr:colOff>
       <xdr:row>' . $rowTo . '</xdr:row>
       <xdr:rowOff>-40000</xdr:rowOff>
