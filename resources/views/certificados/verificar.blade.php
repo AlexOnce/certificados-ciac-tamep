@@ -27,6 +27,7 @@
             margin: 0;
             padding: 0;
             -webkit-tap-highlight-color: transparent;
+            font-weight: 400;
         }
 
         body {
@@ -35,10 +36,11 @@
             /* Patrón institucional con marcas sutiles 'CIAC TAMEP' */
             background-image:
                 radial-gradient(circle at 50% 12%, rgba(25, 73, 156, 0.45) 0%, rgba(10, 28, 56, 0.98) 100%),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='100' viewBox='0 0 180 100'%3E%3Ctext x='25' y='42' fill='%23ffffff' fill-opacity='0.035' font-family='sans-serif' font-weight='800' font-size='14' letter-spacing='1.5' transform='rotate(-22 25 42)'%3ECIAC TAMEP%3C/text%3E%3Ctext x='110' y='90' fill='%23ffffff' fill-opacity='0.035' font-family='sans-serif' font-weight='800' font-size='14' letter-spacing='1.5' transform='rotate(-22 110 90)'%3ECIAC TAMEP%3C/text%3E%3C/svg%3E");
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='100' viewBox='0 0 180 100'%3E%3Ctext x='25' y='42' fill='%23ffffff' fill-opacity='0.035' font-family='sans-serif' font-weight='400' font-size='14' letter-spacing='1.5' transform='rotate(-22 25 42)'%3ECIAC TAMEP%3C/text%3E%3Ctext x='110' y='90' fill='%23ffffff' fill-opacity='0.035' font-family='sans-serif' font-weight='400' font-size='14' letter-spacing='1.5' transform='rotate(-22 110 90)'%3ECIAC TAMEP%3C/text%3E%3C/svg%3E");
             background-repeat: repeat;
             color: var(--texto-blanco);
             font-family: var(--font-main);
+            font-weight: 400;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -89,13 +91,13 @@
 
         .logo-box.logo-box-ciac {
             width: auto;
-            height: 74px;
+            height: 92px;
             background: transparent;
         }
 
         .logo-box.logo-box-ciac img {
             width: auto;
-            max-width: 140px;
+            max-width: 190px;
             height: 100%;
             object-fit: contain;
             filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
@@ -109,20 +111,29 @@
 
         .inst-title {
             font-size: 13.5px;
-            font-weight: 800;
+            font-weight: 400;
             letter-spacing: 1.2px;
             color: #ffffff;
             text-transform: uppercase;
             line-height: 1.35;
         }
 
+        .inst-founder {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--dorado-tam);
+            letter-spacing: 0.6px;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+
         .inst-subtitle {
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 400;
             color: var(--dorado-tam);
-            letter-spacing: 1px;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
-            margin-top: 4px;
+            margin-top: 5px;
         }
 
         /* 2. Tarjeta Oficial de Certificación Digital */
@@ -158,8 +169,11 @@
         /* Barra Superior Formal del Registro */
         .card-meta-bar {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
+            text-align: center;
+            gap: 5px;
             margin-bottom: 20px;
             padding-bottom: 12px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -167,17 +181,20 @@
         }
 
         .meta-label {
-            font-weight: 800;
+            font-weight: 400;
             letter-spacing: 1px;
             color: var(--dorado-tam);
             text-transform: uppercase;
         }
 
         .meta-code {
-            color: var(--texto-secundario);
+            color: rgba(255, 255, 255, 0.85);
             font-family: var(--font-mono);
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            font-size: 11.5px;
+            font-weight: 400;
+            letter-spacing: 0.4px;
+            word-break: break-word;
+            line-height: 1.35;
         }
 
         /* Sección del Curso / Programa */
@@ -188,7 +205,7 @@
 
         .course-caption {
             font-size: 10px;
-            font-weight: 700;
+            font-weight: 400;
             color: var(--texto-secundario);
             letter-spacing: 1.5px;
             text-transform: uppercase;
@@ -197,7 +214,7 @@
 
         .course-title {
             font-size: 22px;
-            font-weight: 900;
+            font-weight: 400;
             color: #ffffff;
             letter-spacing: 0.8px;
             text-transform: uppercase;
@@ -211,7 +228,7 @@
             background: rgba(255, 255, 255, 0.1);
             border-radius: 4px;
             font-size: 11.5px;
-            font-weight: 700;
+            font-weight: 400;
             color: rgba(255, 255, 255, 0.9);
             letter-spacing: 1px;
         }
@@ -228,7 +245,7 @@
 
         .field-sublabel {
             font-size: 9.5px;
-            font-weight: 700;
+            font-weight: 400;
             color: var(--texto-secundario);
             letter-spacing: 1.2px;
             text-transform: uppercase;
@@ -237,7 +254,7 @@
 
         .student-fullname {
             font-size: 17.5px;
-            font-weight: 800;
+            font-weight: 400;
             color: #ffffff;
             letter-spacing: 0.4px;
             text-transform: uppercase;
@@ -264,7 +281,7 @@
 
         .cell-label {
             font-size: 9.5px;
-            font-weight: 700;
+            font-weight: 400;
             color: var(--dorado-tam);
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -273,7 +290,7 @@
 
         .cell-value {
             font-size: 15px;
-            font-weight: 800;
+            font-weight: 400;
             color: #ffffff;
             letter-spacing: 0.3px;
             font-family: var(--font-mono);
@@ -297,7 +314,7 @@
         .cell-value.periodo {
             font-size: 13px;
             font-family: var(--font-main);
-            font-weight: 700;
+            font-weight: 400;
             line-height: 1.35;
         }
 
@@ -334,18 +351,26 @@
 
         .footer-ciac {
             font-size: 11.5px;
-            font-weight: 800;
+            font-weight: 400;
             letter-spacing: 1.2px;
             color: rgba(255, 255, 255, 0.85);
             text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .footer-founder {
+            font-size: 10.5px;
+            font-weight: 400;
+            color: var(--dorado-tam);
+            letter-spacing: 0.6px;
             margin-bottom: 4px;
         }
 
         .footer-tamep {
             font-size: 10.5px;
-            font-weight: 700;
+            font-weight: 400;
             color: var(--dorado-tam);
-            letter-spacing: 1px;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
             margin-bottom: 3px;
         }
@@ -369,7 +394,11 @@
 
             .logo-box.logo-box-ciac {
                 width: auto;
-                height: 62px;
+                height: 76px;
+            }
+
+            .logo-box.logo-box-ciac img {
+                max-width: 160px;
             }
 
             .inst-title {
@@ -395,24 +424,17 @@
 
     <div class="main-wrapper">
 
-        <!-- 1. Cabecera Institucional Oficial con Dualidad TAM-EP y CIAC -->
+        <!-- 1. Cabecera Institucional Oficial CIAC -->
         <header class="inst-header">
             <div class="logos-container">
-                <!-- Logo TAM Empresa Pública -->
-                <div class="logo-box" title="Transporte Aéreo Militar Empresa Pública">
-                    <img src="{{ asset('images/logo-tam.png') }}" alt="Logo TAMEP">
-                </div>
-
-                <div class="logo-divider"></div>
-
                 <!-- Logo CIAC -->
                 <div class="logo-box logo-box-ciac" title="Centro de Instrucción de Aeronáutica Civil">
                     <img src="{{ asset('images/logo-ciac.png') }}?v=2" alt="Emblema CIAC">
                 </div>
             </div>
 
-            <h1 class="inst-title">Centro de Instrucción de Aeronáutica Civil</h1>
-            <h2 class="inst-subtitle">Transporte Aéreo Militar Empresa Pública</h2>
+            <h1 class="inst-title">Centro de Instrucción de Aeronáutica Civil - TAMEP</h1>
+            <p class="inst-founder">“Cnl. Av. Amalia Villa de La Tapia”</p>
         </header>
 
         @if ($certificado && $certificado->estado_cer === 'activo')
@@ -427,7 +449,7 @@
                     <!-- Barra Superior Formal del Registro -->
                     <div class="card-meta-bar">
                         <span class="meta-label">Acreditación Académica Oficial</span>
-                        <span class="meta-code">{{ $certificado->codigo_cer }}</span>
+                        <span class="meta-code">{{ $certificado->codigoAcreditacionOficial() }}</span>
                     </div>
 
                     <!-- Cabecera del Curso / Especialidad -->
@@ -486,7 +508,7 @@
                 <div class="card-body">
                     <div class="card-meta-bar">
                         <span class="meta-label" style="color: var(--rojo-anulado);">Control de Validez</span>
-                        <span class="meta-code">{{ $certificado->codigo_cer }}</span>
+                        <span class="meta-code">{{ $certificado->codigoAcreditacionOficial() }}</span>
                     </div>
 
                     <div class="course-header">
@@ -495,7 +517,7 @@
                     </div>
 
                     <div class="alert-card-message">
-                        Este certificado ha sido <strong>ANULADO O DADO DE BAJA</strong> en los registros oficiales del CIAC
+                        Este certificado ha sido ANULADO O DADO DE BAJA en los registros oficiales del CIAC
                         TAMEP. Carece de validez legal y académica.
                     </div>
 
@@ -546,8 +568,8 @@
 
     <!-- 3. Pie Institucional General -->
     <footer class="footer-inst">
-        <div class="footer-ciac">CENTRO DE INSTRUCCIÓN DE AERONÁUTICA CIVIL</div>
-        <div class="footer-tamep">TRANSPORTE AÉREO MILITAR EMPRESA PÚBLICA - TAMEP</div>
+        <div class="footer-ciac">CENTRO DE INSTRUCCIÓN DE AERONÁUTICA CIVIL - TAMEP</div>
+        <div class="footer-founder">“Cnl. Av. Amalia Villa de La Tapia”</div>
         <div class="footer-pais">ESTADO PLURINACIONAL DE BOLIVIA</div>
     </footer>
 

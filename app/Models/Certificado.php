@@ -223,7 +223,7 @@ class Certificado extends Model
     public function numeroRegistroNormalizado(): string
     {
         if (empty($this->registro_diploma_cer)) {
-            return 'N/A';
+            return !empty($this->registro_estudios_cer) ? $this->numeroEstudiosNormalizado() : 'N/A';
         }
 
         if (preg_match('/(N[º°\x{00BA}\x{00B0}]?\s*\d+\/\d+)/ui', $this->registro_diploma_cer, $matches)) {
@@ -231,6 +231,25 @@ class Certificado extends Model
         }
 
         return $this->registro_diploma_cer;
+    }
+
+    /**
+     * Código oficial completo para el apartado "Acreditación Académica Oficial":
+     * Muestra el código de registro de diploma (registro_diploma_cer) y, en cursos
+     * que no cuenten con ese campo, el código de certificado de aprobación/estudios
+     * (registro_estudios_cer), con respaldo en codigo_cer.
+     */
+    public function codigoAcreditacionOficial(): string
+    {
+        if (filled($this->registro_diploma_cer)) {
+            return trim($this->registro_diploma_cer);
+        }
+
+        if (filled($this->registro_estudios_cer)) {
+            return trim($this->registro_estudios_cer);
+        }
+
+        return trim($this->codigo_cer ?? 'N/A');
     }
 
     /**
