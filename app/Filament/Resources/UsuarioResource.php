@@ -28,11 +28,13 @@ class UsuarioResource extends Resource
 
     protected static ?string $navigationLabel = 'Usuarios';
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Administración';
+
     protected static ?string $modelLabel = 'usuario';
 
     protected static ?string $pluralModelLabel = 'usuarios';
 
-    protected static ?int $navigationSort = 80;
+    protected static ?int $navigationSort = 3;
 
     /*
     |--------------------------------------------------------------------------

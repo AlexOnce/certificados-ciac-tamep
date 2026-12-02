@@ -16,9 +16,10 @@ class AuditoriaLogResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-shield-check';
     protected static ?string $navigationLabel = 'Historial / Auditoría';
+    protected static string|\UnitEnum|null $navigationGroup = 'Administración';
     protected static ?string $modelLabel = 'registro de auditoría';
     protected static ?string $pluralModelLabel = 'historial de auditoría';
-    protected static ?int $navigationSort = 90;
+    protected static ?int $navigationSort = 1;
 
     /**
      * Solo Superadministrador y Administrador pueden ver la bitácora.

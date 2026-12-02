@@ -13,7 +13,9 @@ use OpenSpout\Common\Entity\Style\Color;
 
 class Dashboard extends \Filament\Pages\Dashboard
 {
-    protected static ?string $navigationLabel = 'Panel de control';
+    protected static ?string $navigationLabel = 'Inicio';
+
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $title = 'Panel de control CIAC TAMEP';
 

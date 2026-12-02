@@ -21,7 +21,7 @@ class CursoResource extends Resource
     protected static ?string $model = Curso::class;
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-book-open';
-    protected static ?string $navigationLabel = 'Cursos CIAC';
+    protected static ?string $navigationLabel = 'Cursos';
     protected static ?string $modelLabel = 'curso';
     protected static ?string $pluralModelLabel = 'cursos';
     protected static ?int $navigationSort = 2;

@@ -33,11 +33,12 @@
         body {
             min-height: 100vh;
             background-color: var(--azul-tam-dark);
-            /* Patrón institucional con marcas sutiles 'CIAC TAMEP' */
+            /* Marca de agua institucional 'CIAC TAMEP' sobre el fondo degradado */
             background-image:
-                radial-gradient(circle at 50% 12%, rgba(25, 73, 156, 0.45) 0%, rgba(10, 28, 56, 0.98) 100%),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='100' viewBox='0 0 180 100'%3E%3Ctext x='25' y='42' fill='%23ffffff' fill-opacity='0.035' font-family='sans-serif' font-weight='400' font-size='14' letter-spacing='1.5' transform='rotate(-22 25 42)'%3ECIAC TAMEP%3C/text%3E%3Ctext x='110' y='90' fill='%23ffffff' fill-opacity='0.035' font-family='sans-serif' font-weight='400' font-size='14' letter-spacing='1.5' transform='rotate(-22 110 90)'%3ECIAC TAMEP%3C/text%3E%3C/svg%3E");
-            background-repeat: repeat;
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='120' viewBox='0 0 210 120'%3E%3Ctext x='20' y='48' fill='%23ffffff' fill-opacity='0.08' font-family='sans-serif' font-weight='400' font-size='15' letter-spacing='2' transform='rotate(-24 20 48)'%3ECIAC TAMEP%3C/text%3E%3Ctext x='115' y='105' fill='%23ffffff' fill-opacity='0.08' font-family='sans-serif' font-weight='400' font-size='15' letter-spacing='2' transform='rotate(-24 115 105)'%3ECIAC TAMEP%3C/text%3E%3C/svg%3E"),
+                radial-gradient(circle at 50% 12%, rgba(25, 73, 156, 0.45) 0%, rgba(10, 28, 56, 0.98) 100%);
+            background-repeat: repeat, no-repeat;
+            background-size: 210px 120px, cover;
             color: var(--texto-blanco);
             font-family: var(--font-main);
             font-weight: 400;
@@ -147,6 +148,32 @@
             position: relative;
         }
 
+        /* Marca de agua diagonal 'CIAC TAMEP' dentro de la tarjeta */
+        .cert-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='110' viewBox='0 0 190 110'%3E%3Ctext x='18' y='44' fill='%23ffffff' fill-opacity='0.055' font-family='sans-serif' font-weight='400' font-size='13' letter-spacing='1.8' transform='rotate(-24 18 44)'%3ECIAC TAMEP%3C/text%3E%3Ctext x='102' y='96' fill='%23ffffff' fill-opacity='0.055' font-family='sans-serif' font-weight='400' font-size='13' letter-spacing='1.8' transform='rotate(-24 102 96)'%3ECIAC TAMEP%3C/text%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 190px 110px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Marca de agua central con el emblema oficial del CIAC */
+        .cert-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("{{ asset('images/logo-ciac.png') }}?v=2");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 72% auto;
+            opacity: 0.065;
+            pointer-events: none;
+            z-index: 0;
+        }
+
         .cert-card.anulado {
             border-color: rgba(239, 68, 68, 0.5);
             box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 30px rgba(239, 68, 68, 0.2);
@@ -156,6 +183,8 @@
         .card-gold-bar {
             height: 4px;
             background: linear-gradient(90deg, #D4AF37 0%, var(--dorado-tam) 50%, #D4AF37 100%);
+            position: relative;
+            z-index: 1;
         }
 
         .card-gold-bar.anulado {
@@ -164,6 +193,8 @@
 
         .card-body {
             padding: 22px 20px;
+            position: relative;
+            z-index: 1;
         }
 
         /* Barra Superior Formal del Registro */
@@ -270,7 +301,7 @@
         }
 
         .grid-cell {
-            background: var(--azul-tam-cell);
+            background: rgba(21, 53, 104, 0.78);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 8px;
             padding: 12px 14px;

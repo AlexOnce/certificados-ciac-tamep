@@ -31,7 +31,7 @@ class CertificadoResource extends Resource
     protected static ?string $navigationLabel = 'Certificados CIAC';
     protected static ?string $modelLabel = 'certificado';
     protected static ?string $pluralModelLabel = 'certificados';
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 3;
 
     /**
      * Genera automáticamente los sub-ítems de cada curso activo debajo de "Certificados CIAC" en el sidebar.

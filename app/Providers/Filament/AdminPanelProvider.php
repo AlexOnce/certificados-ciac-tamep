@@ -10,6 +10,7 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use App\Filament\Pages\Auth\Login;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -35,6 +36,10 @@ class AdminPanelProvider extends PanelProvider
             ->maxContentWidth(Width::Full)
             ->sidebarWidth('14rem')
             ->sidebarCollapsibleOnDesktop()
+            ->navigationGroups([
+                NavigationGroup::make('Administración')
+                    ->collapsible(false),
+            ])
             ->brandLogo(fn() => view('filament.admin.logo'))
             ->brandLogoHeight('3rem')
             ->favicon(asset('images/escudo-ciac.png') . '?v=2')
@@ -142,6 +147,14 @@ class AdminPanelProvider extends PanelProvider
                         .fi-sidebar-nav {
                             padding-left: 0.75rem !important;
                             padding-right: 0.75rem !important;
+                        }
+                        .fi-sidebar-group[data-group-label="Administración"] {
+                            border-top: 1px solid #e2e8f0;
+                            padding-top: 0.85rem;
+                            margin-top: 0.5rem;
+                        }
+                        .dark .fi-sidebar-group[data-group-label="Administración"] {
+                            border-top-color: #1f2937;
                         }
                         
                         .dark .fi-sidebar { 

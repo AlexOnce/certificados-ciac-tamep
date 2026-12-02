@@ -33,8 +33,8 @@ class Reportes extends Page implements HasTable
     use InteractsWithTable;
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-chart-bar';
-    protected static ?string $navigationLabel = 'Reportes y Clasificación';
-    protected static ?int $navigationSort = 3;
+    protected static ?string $navigationLabel = 'Reportes';
+    protected static ?int $navigationSort = 4;
     protected ?string $heading = 'Reportes y Clasificación CIAC TAMEP';
     protected ?string $subheading = 'Filtre y exporte a Excel los registros con sus códigos QR.';
     protected string $view = 'filament.pages.reportes';

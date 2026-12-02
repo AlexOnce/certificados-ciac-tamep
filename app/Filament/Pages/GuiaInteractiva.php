@@ -10,9 +10,11 @@ class GuiaInteractiva extends Page
 
     protected static ?string $navigationLabel = 'Guía Operativa';
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Administración';
+
     protected static ?string $title = 'Guía de Operaciones CIAC TAMEP';
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 2;
 
     protected string $view = 'filament.pages.guia-interactiva';
 
